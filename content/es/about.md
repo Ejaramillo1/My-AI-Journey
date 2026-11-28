@@ -24,7 +24,7 @@ La mayoría me dice Ed.
 
 ### Formación y reconocimientos
 
-Estudié economía en la Universidad Autónoma de Baja California (UABC), en Tijuana: Licenciatura en Economía (2015) y Maestría en Ciencias Económicas (2017). En 2013 gané el primer lugar en el Concurso Nacional de Ponencias "José Ayala Espino" con una ponencia sobre microfinanzas y regulación en México ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). En 2018 recibí el reconocimiento al mérito escolar de la UABC.
+Estudié economía en la [Universidad Autónoma de Baja California (UABC)](https://www.uabc.mx/), en Tijuana: Licenciatura en Economía (2015) y Maestría en Ciencias Económicas (2017). En 2013 gané el primer lugar en el Concurso Nacional de Ponencias "José Ayala Espino" con una ponencia sobre microfinanzas y regulación en México ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). En 2018 recibí el reconocimiento al mérito escolar de la UABC.
 
 ### Investigación académica
 

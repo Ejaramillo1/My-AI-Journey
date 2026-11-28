@@ -24,7 +24,7 @@ Most people call me Ed.
 
 ### Education and recognitions
 
-I studied economics at the Universidad Autónoma de Baja California (UABC) in Tijuana: a B.Sc. in Economics (2015) and an M.Sc. in Economic Sciences (2017). In 2013 I won first place in the Concurso Nacional de Ponencias "José Ayala Espino" with a paper on microfinance and regulation in Mexico ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). In 2018 I received UABC's reconocimiento al mérito escolar.
+I studied economics at the [Universidad Autónoma de Baja California (UABC)](https://www.uabc.mx/) in Tijuana: a B.Sc. in Economics (2015) and an M.Sc. in Economic Sciences (2017). In 2013 I won first place in the Concurso Nacional de Ponencias "José Ayala Espino" with a paper on microfinance and regulation in Mexico ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). In 2018 I received UABC's reconocimiento al mérito escolar.
 
 ### Academic research
 
