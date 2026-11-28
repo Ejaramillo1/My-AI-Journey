@@ -22,7 +22,17 @@ cover:
 
 Most people call me Ed.
 
-I'm a **Research Engineer, Agentic Platforms**, at Teradata, based in Tijuana, Mexico. I research agent memory, evaluation, and observability for the Loom agent framework. Before this role I worked in competitive pricing, TCO modeling, and helping enterprise customers understand the value of data platforms.
+### Education and recognitions
+
+I studied economics at the Universidad Autónoma de Baja California (UABC) in Tijuana: a B.Sc. in Economics (2015) and an M.Sc. in Economic Sciences (2017). In 2013 I won first place in the Concurso Nacional de Ponencias "José Ayala Espino" with a paper on microfinance and regulation in Mexico ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). In 2018 I received UABC's reconocimiento al mérito escolar.
+
+### Academic research
+
+My master's thesis, "Estimación del valor de mercado de talento emprendedor por entidad federativa en México y su influencia en la probabilidad de emprender" (2017), is published in the UABC Institutional Repository. It estimates the market value of entrepreneurial talent by Mexican state and its influence on the probability of starting a business.
+
+### Professional experience
+
+I'm a **Research Engineer, Agentic Platforms**, at Teradata, based in Tijuana, Mexico. I research agent memory, evaluation, and observability for the Loom agent framework. Before this role I worked in competitive pricing, TCO modeling, and helping enterprise customers understand the value of data platforms. My background is in competitive intelligence research, pricing, and data analysis (SQL, Power BI, R), and applied research in artificial intelligence and agentic systems. I've been at Teradata since 2020.
 
 I'm also an **AI builder** — not by training, but by obsession. I run a self-hosted AI agent that helps me manage finances, track tasks, research competitors, and automate my workflows. I built it on a 10-year-old laptop turned into a Linux server.
 
