@@ -2,7 +2,7 @@
 title: "Acerca de"
 date: 2026-05-21
 draft: false
-layout: "page"
+layout: "profile"
 # Full-name author (fixes debt D6: PaperMod fell back to params.author,
 # "Eduardo Jaramillo") and ProfilePage flag (Phase III-A: this page emits
 # a ProfilePage block with the Person entity as mainEntity).
@@ -22,7 +22,17 @@ cover:
 
 La mayoría me dice Ed.
 
-Soy **Ingeniero de Investigación, Plataformas de Agentes**, en Teradata, viviendo en Tijuana, México. Investigo memoria de agentes, evaluación y observabilidad para el framework de agentes Loom. Antes de este puesto trabajé en estrategia de precios competitivos, modelos TCO, y ayudé a clientes enterprise a entender el valor de las plataformas de datos.
+### Formación y reconocimientos
+
+Estudié economía en la Universidad Autónoma de Baja California (UABC), en Tijuana: Licenciatura en Economía (2015) y Maestría en Ciencias Económicas (2017). En 2013 gané el primer lugar en el Concurso Nacional de Ponencias "José Ayala Espino" con una ponencia sobre microfinanzas y regulación en México ("Las microfinanzas en México, la importancia de la regulación y la coordinación entre los actores"). En 2018 recibí el reconocimiento al mérito escolar de la UABC.
+
+### Investigación académica
+
+Mi tesis de maestría, "Estimación del valor de mercado de talento emprendedor por entidad federativa en México y su influencia en la probabilidad de emprender" (2017), está publicada en el Repositorio Institucional de la UABC. Estima el valor de mercado del talento emprendedor por entidad federativa en México y su influencia en la probabilidad de emprender.
+
+### Experiencia profesional
+
+Soy **Ingeniero de Investigación, Plataformas de Agentes**, en Teradata, viviendo en Tijuana, México. Investigo memoria de agentes, evaluación y observabilidad para el framework de agentes Loom. Antes de este puesto trabajé en estrategia de precios competitivos, modelos TCO, y ayudé a clientes enterprise a entender el valor de las plataformas de datos. Mi trayectoria es en investigación de inteligencia competitiva, precios y análisis de datos (SQL, Power BI, R), e investigación aplicada en inteligencia artificial y sistemas agénticos. Estoy en Teradata desde 2020.
 
 También soy un **constructor de IA** — no por formación, sino por obsesión. Tengo un agente de IA auto-hospedado que me ayuda a gestionar finanzas, dar seguimiento a tareas, investigar competidores y automatizar mis flujos de trabajo. Lo monté en una laptop de hace 10 años convertida en servidor Linux.
 
