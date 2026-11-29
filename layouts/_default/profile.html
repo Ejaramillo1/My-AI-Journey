@@ -5,10 +5,11 @@
      image in a left panel and the identity (name, role, biography, profile
      links) in a right column. No breadcrumbs, no article date / reading
      time / byline, no redundant generic "About" heading, no share buttons.
-     The accessible localized H1 is the display name; the complete approved
-     biography, languages, family section and disclaimer come from the page
-     content; the five verified profile links come from the shared
-     profile-social component. The ProfilePage schema is emitted by the
+     The accessible localized H1 is the display name, visually hidden so it
+     does not duplicate the content heading ("Hi, I'm Eduardo Jaramillo");
+     the complete approved biography, languages, family section and
+     disclaimer come from the page content; the five verified profile links
+     come from the shared profile-social component. The ProfilePage schema is emitted by the
      head partial (schema_json.html) for any page with profilePage: true,
      so it is unaffected by this layout. Ordinary articles keep the
      generic single-post layout, meta and sharing unchanged. On narrow
@@ -25,7 +26,7 @@
     {{- end }}
     <div class="profile-body">
       <p class="profile-eyebrow">{{ if $isEs }}{{ $id.jobTitleEs }}{{ else }}{{ $id.jobTitle }}{{ end }} · {{ $id.organization.name }}</p>
-      <h1 class="profile-name">{{ $id.displayName }}</h1>
+      <h1 class="profile-name profile-name--sr-only">{{ $id.displayName }}</h1>
       <div class="profile-content md-content">
         {{- if not (.Param "disableAnchoredHeadings") }}
         {{- partial "anchored_headings.html" .Content -}}

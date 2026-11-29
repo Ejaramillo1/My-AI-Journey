@@ -1370,6 +1370,21 @@ body.profile .main {
     letter-spacing: -0.02em;
 }
 
+/* Visually hidden but present for screen readers and search engines:
+   the About H1 (display name) would otherwise duplicate the content
+   heading "Hi, I'm Eduardo Jaramillo" right below it. */
+.profile-name--sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .profile-content {
     margin-top: 18px;
 }
