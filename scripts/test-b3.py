@@ -628,6 +628,54 @@ def check_about(pg, width, lang):
     check(f"{key} post share buttons", n == 1, f"got {n}")
 
 
+MENU_URLS = {
+    "en": {
+        "Blog": "https://ejaramillo1.github.io/My-AI-Journey/posts/",
+        "Certificates": "https://ejaramillo1.github.io/My-AI-Journey/certificates/",
+    },
+    "es": {
+        "Blog": "https://ejaramillo1.github.io/My-AI-Journey/es/posts/",
+        "Certificados": "https://ejaramillo1.github.io/My-AI-Journey/es/certificates/",
+    },
+}
+
+MENU_JS = """() => {
+  const qa = s => [...document.querySelectorAll(s)];
+  return {
+    menu: qa('#menu a').map(a => ({ href: a.getAttribute('href'),
+      text: a.textContent.trim() })),
+    doubled: qa('a[href*="github.io/es/My-AI-Journey"]').map(a => a.getAttribute('href')),
+  };
+}"""
+
+
+def check_menu_urls(pg, lang):
+    """Header menu URLs (issue #18): the ES menu Blog and Certificados
+    links once carried a doubled /es/ prefix and returned 404 live,
+    because the header partial piped a pageRef entry's .URL (which
+    already carries the language segment) through absLangURL. The
+    override resolves pageRef entries through the page's own permalink,
+    so the built hrefs must be the working routes in both languages,
+    on home and About, with no doubled-prefix href anywhere on the page."""
+    key = f"menu-{lang}"
+    want = MENU_URLS[lang]
+    for page in ("home", "about"):
+        url_path = "/My-AI-Journey/" if lang == "en" else "/My-AI-Journey/es/"
+        if page == "about":
+            url_path += "about/"
+        resp = pg.goto(f"{BASE}{url_path}", wait_until="networkidle")
+        check(f"{key} {page} http", resp is not None and resp.status == 200,
+              f"status={resp.status if resp else None}")
+        pg.wait_for_timeout(300)
+        m = pg.evaluate(MENU_JS)
+        got = {item["text"]: item["href"] for item in m["menu"]}
+        for label, want_href in want.items():
+            check(f"{key} {page} {label} href", got.get(label) == want_href,
+                  f"got {got.get(label)!r}, want {want_href!r}")
+        check(f"{key} {page} no doubled prefix", not m["doubled"],
+              f"got {m['doubled']!r}")
+
+
 CERT_JS = """() => {
   const qa = s => [...document.querySelectorAll(s)];
   const link = a => a ? { href: a.getAttribute('href'),
@@ -921,6 +969,15 @@ def main():
                             check_certificates(pg, width, lang)
                         finally:
                             pg.close()
+                # Header menu URLs (issue #18): working routes in both
+                # languages, no doubled /es/ prefix. Desktop only; the
+                # hrefs are the same at every width.
+                for lang in ("en", "es"):
+                    pg = browser.new_page(viewport={"width": 1440, "height": 1000})
+                    try:
+                        check_menu_urls(pg, lang)
+                    finally:
+                        pg.close()
                 browser.close()
             (out_dir / "measurements-b3.json").write_text(
                 json.dumps(results, indent=1), encoding="utf-8")
