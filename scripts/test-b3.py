@@ -628,20 +628,24 @@ def check_about(pg, width, lang):
     check(f"{key} post share buttons", n == 1, f"got {n}")
 
 
-MENU_URLS = {
+HERO_BUTTONS = {
     "en": {
-        "Blog": "https://ejaramillo1.github.io/My-AI-Journey/posts/",
-        "Certificates": "https://ejaramillo1.github.io/My-AI-Journey/certificates/",
+        "About me": "/My-AI-Journey/about/",
+        "Blog": "/My-AI-Journey/posts/",
+        "Certificates": "/My-AI-Journey/certificates/",
     },
     "es": {
-        "Blog": "https://ejaramillo1.github.io/My-AI-Journey/es/posts/",
-        "Certificados": "https://ejaramillo1.github.io/My-AI-Journey/es/certificates/",
+        "Acerca de mí": "/My-AI-Journey/es/about/",
+        "Blog": "/My-AI-Journey/es/posts/",
+        "Certificados": "/My-AI-Journey/es/certificates/",
     },
 }
 
-MENU_JS = """() => {
+HERO_JS = """() => {
   const qa = s => [...document.querySelectorAll(s)];
   return {
+    hero: qa('.hero-buttons a').map(a => ({ href: a.getAttribute('href'),
+      text: a.textContent.trim() })),
     menu: qa('#menu a').map(a => ({ href: a.getAttribute('href'),
       text: a.textContent.trim() })),
     doubled: qa('a[href*="github.io/es/My-AI-Journey"]').map(a => a.getAttribute('href')),
@@ -649,31 +653,31 @@ MENU_JS = """() => {
 }"""
 
 
-def check_menu_urls(pg, lang):
-    """Header menu URLs (issue #18): the ES menu Blog and Certificados
-    links once carried a doubled /es/ prefix and returned 404 live,
-    because the header partial piped a pageRef entry's .URL (which
-    already carries the language segment) through absLangURL. The
-    override resolves pageRef entries through the page's own permalink,
-    so the built hrefs must be the working routes in both languages,
-    on home and About, with no doubled-prefix href anywhere on the page."""
-    key = f"menu-{lang}"
-    want = MENU_URLS[lang]
-    for page in ("home", "about"):
-        url_path = "/My-AI-Journey/" if lang == "en" else "/My-AI-Journey/es/"
-        if page == "about":
-            url_path += "about/"
-        resp = pg.goto(f"{BASE}{url_path}", wait_until="networkidle")
-        check(f"{key} {page} http", resp is not None and resp.status == 200,
-              f"status={resp.status if resp else None}")
-        pg.wait_for_timeout(300)
-        m = pg.evaluate(MENU_JS)
-        got = {item["text"]: item["href"] for item in m["menu"]}
-        for label, want_href in want.items():
-            check(f"{key} {page} {label} href", got.get(label) == want_href,
-                  f"got {got.get(label)!r}, want {want_href!r}")
-        check(f"{key} {page} no doubled prefix", not m["doubled"],
-              f"got {m['doubled']!r}")
+def check_hero_buttons(pg, lang):
+    """Hero navigation buttons (Eduardo, 1 Dec 2026): Blog and
+    Certificates moved out of the header menu into the homepage hero,
+    next to About me, in the same ghost-button format. The three
+    buttons must carry the working routes in both languages, with no
+    doubled /es/ prefix anywhere on the page, and the header menu
+    must be empty (a relocation, not a copy). The hero links are
+    relative (relLangURL), unlike the header menu's absolute hrefs,
+    so the expected values below are paths, not full URLs."""
+    key = f"hero-{lang}"
+    want = HERO_BUTTONS[lang]
+    url_path = "/My-AI-Journey/" if lang == "en" else "/My-AI-Journey/es/"
+    resp = pg.goto(f"{BASE}{url_path}", wait_until="networkidle")
+    check(f"{key} http", resp is not None and resp.status == 200,
+          f"status={resp.status if resp else None}")
+    pg.wait_for_timeout(300)
+    m = pg.evaluate(HERO_JS)
+    got = {item["text"]: item["href"] for item in m["hero"]}
+    for label, want_href in want.items():
+        check(f"{key} {label} href", got.get(label) == want_href,
+              f"got {got.get(label)!r}, want {want_href!r}")
+    check(f"{key} menu empty", m["menu"] == [],
+          f"got {m['menu']!r}")
+    check(f"{key} no doubled prefix", not m["doubled"],
+          f"got {m['doubled']!r}")
 
 
 CERT_JS = """() => {
@@ -692,8 +696,6 @@ CERT_JS = """() => {
     gridIsUl: !!document.querySelector('ul.cert-grid'),
     countText: (() => { const c = document.querySelector('.cert-count');
       return c ? c.textContent.trim() : null; })(),
-    menuLabel: (() => { const a = [...document.querySelectorAll('header nav a')].find(x => (x.getAttribute('href') || '').includes('certificates'));
-      return a ? a.textContent.trim() : null; })(),
   };
 }"""
 
@@ -717,7 +719,9 @@ def load_certificates():
 def check_certificates(pg, width, lang):
     """Certificates grid (issue #15 / REVIEW-059): approved tile count,
     correct PDF links, no CVs in source or generated output, keyboard
-    focus, no overflow, localized menu label."""
+    focus, no overflow. The localized Certificates/Certificados label
+    is now checked on the hero button by check_hero_buttons, since the
+    header menu no longer carries it (Eduardo, 1 Dec 2026)."""
     key = f"cert-{width}-{lang}"
     certs = load_certificates()
     # Source must not contain any CV entry (containment, REVIEW-059).
@@ -748,10 +752,6 @@ def check_certificates(pg, width, lang):
                   f"{'certificados' if lang == 'es' else 'certificates'}")
     check(f"{key} count text", m["countText"] == want_count,
           f"got {m['countText']!r}")
-    # Menu label localized (REVIEW-059).
-    want_label = "Certificados" if lang == "es" else "Certificates"
-    check(f"{key} menu label", m["menuLabel"] == want_label,
-          f"got {m['menuLabel']!r}")
 
     # Each tile: unique correct PDF href, new-tab indication, no CV.
     seen = set()
@@ -961,7 +961,7 @@ def main():
                             pg.close()
                 # Certificates (issue #15 / REVIEW-059): approved tiles,
                 # correct PDF links, no CVs, keyboard focus, no
-                # overflow, localized menu label. Same widths/languages.
+                # overflow. Same widths/languages.
                 for width in (1440, 390):
                     for lang in ("en", "es"):
                         pg = browser.new_page(viewport={"width": width, "height": 1000})
@@ -969,13 +969,15 @@ def main():
                             check_certificates(pg, width, lang)
                         finally:
                             pg.close()
-                # Header menu URLs (issue #18): working routes in both
-                # languages, no doubled /es/ prefix. Desktop only; the
+                # Hero navigation buttons (Eduardo, 1 Dec 2026):
+                # About me, Blog and Certificates as ghost buttons
+                # in the homepage hero, in both languages, no doubled
+                # /es/ prefix, header menu empty. Desktop only; the
                 # hrefs are the same at every width.
                 for lang in ("en", "es"):
                     pg = browser.new_page(viewport={"width": 1440, "height": 1000})
                     try:
-                        check_menu_urls(pg, lang)
+                        check_hero_buttons(pg, lang)
                     finally:
                         pg.close()
                 browser.close()
