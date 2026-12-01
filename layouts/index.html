@@ -35,6 +35,8 @@
     {{ partial "profile-social.html" . }}
     <div class="hero-buttons">
       <a class="hero-btn-ghost" href="{{ "about/" | relLangURL }}">{{ if $isEs }}Acerca de mí{{ else }}About me{{ end }}</a>
+      <a class="hero-btn-ghost" href="{{ "posts/" | relLangURL }}">Blog</a>
+      <a class="hero-btn-ghost" href="{{ "certificates/" | relLangURL }}">{{ if $isEs }}Certificados{{ else }}Certificates{{ end }}</a>
     </div>
   </section>
 
