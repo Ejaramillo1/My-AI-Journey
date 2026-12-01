@@ -31,7 +31,7 @@
   "alumniOf" (dict "@type" "EducationalOrganization" "name" $alumni.institution "alternateName" $alumni.institutionShort "url" $alumni.institutionUrl)
   "description" (cond (eq $lang "es") .descriptionEs .description)
   "knowsAbout" .knowsAbout
-  "sameAs" (slice .profiles.github .profiles.githubSecond .profiles.linkedin .profiles.orcid .profiles.medium .profiles.substackAuthorProfile)
+  "sameAs" (slice .profiles.github .profiles.githubSecond .profiles.linkedin .profiles.orcid .profiles.medium .profiles.kaggle .profiles.substackAuthorProfile)
 }}
 <script type="application/ld+json">
 {{ $person | jsonify | safeJS }}

@@ -1,8 +1,8 @@
 {{/* Shared verified profile links (UX-03 / issue #19).
-     One component for the homepage and the About profile pages, so the five
+     One component for the homepage and the About profile pages, so the six
      destinations, labels, icons and new-tab indication stay identical.
      rel=me applies ONLY to personal identity profiles (GitHub, LinkedIn,
-     ORCID, Medium). The Substack link points to the publication, not to
+     ORCID, Medium, Kaggle). The Substack link points to the publication, not to
      Eduardo as a person, so it carries no rel=me (REVIEW-055 observation,
      fixed here). All links open in a new tab with a localized aria-label
      and a visual marker. The label + arrow never wrap apart: the CSS keeps
@@ -16,6 +16,7 @@
   (dict "name" "linkedin" "label" "LinkedIn" "url" $id.profiles.linkedin "me" true)
   (dict "name" "orcid" "label" "ORCID" "url" $id.profiles.orcid "me" true)
   (dict "name" "medium" "label" "Medium" "url" $id.profiles.medium "me" true)
+  (dict "name" "kaggle" "label" "Kaggle" "url" $id.profiles.kaggle "me" true)
   (dict "name" "substack" "label" "Substack" "url" $id.profiles.substackPublication "me" false)
 }}
 <div class="profile-social" aria-label="{{ if $isEs }}Perfiles profesionales{{ else }}Professional profiles{{ end }}">

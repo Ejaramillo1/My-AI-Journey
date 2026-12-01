@@ -55,7 +55,7 @@ requested URL and the expected title appears in the page.
 Checks, per theme (dark/light) x viewport (1920/1440/390/320) x language
 (EN/ES): H1, eyebrow role, tagline, bio, chips, the 3 publications
 (full titles and URLs, new-tab target/rel/aria-label/marker), the
-Substack CTA, the 5 social links (same new-tab indication), the actual
+Substack CTA, the 6 social links (same new-tab indication), the actual
 theme (data-theme attribute plus computed body background), and no
 horizontal overflow (320px reflow included). JSON-LD invariants are
 checked on every homepage load: Person (name, @id, jobTitle, knowsAbout,
@@ -235,9 +235,9 @@ def parse_identity(path):
         "profiles": profiles,
         "sameAs": [profiles[k] for k in
                    ["github", "githubSecond", "linkedin", "orcid", "medium",
-                    "substackAuthorProfile"]],
+                    "kaggle", "substackAuthorProfile"]],
         "socialHrefs": [profiles[k] for k in
-                        ["github", "linkedin", "orcid", "medium",
+                        ["github", "linkedin", "orcid", "medium", "kaggle",
                          "substackPublication"]],
     }
 
@@ -385,7 +385,7 @@ def check_homepage(pg, theme, width, lang, out_dir, results):
     check(f"{key} cta marker", cta.get("marker") == "→", f"got {cta.get('marker')!r}")
 
     # Social links: same new-tab indication as publication links.
-    check(f"{key} social count", len(m["socials"]) == 5, f"got {len(m['socials'])}")
+    check(f"{key} social count", len(m["socials"]) == 6, f"got {len(m['socials'])}")
     for i, want_href in enumerate(ID["socialHrefs"]):
         s = m["socials"][i] if i < len(m["socials"]) else {}
         check(f"{key} social{i} href", s.get("href") == want_href,
@@ -569,7 +569,7 @@ ABOUT_JS = """() => {
 
 
 def check_about(pg, width, lang):
-    """About page (issue #5): no share widget, five verified profile
+    """About page (issue #5): no share widget, six verified profile
     links, ProfilePage schema preserved. Blog post sharing unchanged."""
     key = f"about-{width}-{lang}"
     url_path = "/My-AI-Journey/about/" if lang == "en" else "/My-AI-Journey/es/about/"
@@ -586,8 +586,8 @@ def check_about(pg, width, lang):
     check(f"{key} no overflow", m["docScrollW"] <= m["winW"],
           f"scrollW={m['docScrollW']} winW={m['winW']}")
 
-    # Five verified profile links, same new-tab indication as homepage.
-    check(f"{key} social count", len(m["socials"]) == 5,
+    # Six verified profile links, same new-tab indication as homepage.
+    check(f"{key} social count", len(m["socials"]) == 6,
           f"got {len(m['socials'])}")
     for i, want_href in enumerate(ID["socialHrefs"]):
         s = m["socials"][i] if i < len(m["socials"]) else {}
