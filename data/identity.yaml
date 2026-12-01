@@ -64,6 +64,7 @@ profiles:
   linkedin: https://www.linkedin.com/in/jose-eduardo-jaramillo
   orcid: https://orcid.org/0009-0002-0889-4830
   medium: https://medium.com/@ejaramillobarrera
+  kaggle: https://www.kaggle.com/ejaramillobarrera
   # Teradata Labs is a publication Eduardo writes for, not a personal
   # profile. It must never appear in Person.sameAs.
   mediumPublication: https://medium.com/teradata-labs
