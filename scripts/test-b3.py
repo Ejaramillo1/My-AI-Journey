@@ -53,7 +53,7 @@ preservation failure, so the test asserts the final URL equals the
 requested URL and the expected title appears in the page.
 
 Checks, per theme (dark/light) x viewport (1920/1440/390/320) x language
-(EN/ES): H1, eyebrow role, tagline, bio, chips, the 3 publications
+(EN/ES): H1, eyebrow role, tagline, bio, chips, the 4 publications
 (full titles and URLs, new-tab target/rel/aria-label/marker), the
 Substack CTA, the 5 social links (same new-tab indication), the actual
 theme (data-theme attribute plus computed body background), and no
@@ -205,10 +205,10 @@ def parse_identity(path):
         return list(v)
 
     pubs = data.get("publications")
-    if (not isinstance(pubs, list) or len(pubs) != 3
+    if (not isinstance(pubs, list) or len(pubs) != 4
             or any(not isinstance(p, dict) or not p.get("title") or not p.get("url")
                    for p in pubs)):
-        raise ValueError("identity.yaml: expected 3 publications with titles and urls")
+        raise ValueError("identity.yaml: expected 4 publications with titles and urls")
     profiles = data.get("profiles")
     need = ["github", "githubSecond", "linkedin", "orcid", "medium",
             "substackAuthorProfile", "substackPublication"]
@@ -358,7 +358,7 @@ def check_homepage(pg, theme, width, lang, out_dir, results):
     check(f"{key} chips", m["chips"] == want_chips, f"got {m['chips']!r}")
 
     # Publications: full titles and URLs, new-tab indication.
-    check(f"{key} pub count", len(m["pubs"]) == 3, f"got {len(m['pubs'])}")
+    check(f"{key} pub count", len(m["pubs"]) == 4, f"got {len(m['pubs'])}")
     for i, pub in enumerate(ID["publications"]):
         got = m["pubs"][i] if i < len(m["pubs"]) else {}
         check(f"{key} pub{i} title", got.get("text") == pub["title"],
