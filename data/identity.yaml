@@ -125,6 +125,13 @@ publications:
     dateLabel: "Nov 23, 2026"
     dateLabelEs: "23 nov 2026"
     url: https://edjaramilloaijourney.substack.com/p/muse-is-the-coo-of-my-house
+  - title: "AI Is Not the Invention. It Is the Consequence"
+    platform: Medium
+    publication: Teradata Labs
+    date: 2026-12-04
+    dateLabel: "Dec 4, 2026"
+    dateLabelEs: "4 dic 2026"
+    url: https://medium.com/teradata-labs/ai-is-not-the-invention-it-is-the-consequence-0ddafc5dae99
 
 # Site descriptions, verbatim from hugo.toml (kept in sync with it).
 description: "Eduardo Jaramillo, Research Engineer (Agentic Platforms) at Teradata — agent memory, evaluation, observability. Building AI agents, learning in public."
