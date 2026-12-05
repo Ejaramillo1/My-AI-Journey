@@ -61,7 +61,7 @@ horizontal overflow (320px reflow included). JSON-LD invariants are
 checked on every homepage load: Person (name, @id, jobTitle, knowsAbout,
 6 sameAs in order) and Organization (sameAs is the Substack publication
 only, no personal profiles). Post routes are checked separately:
-  /posts/ and /es/posts/ return 200 with 6 / 5 entries, the list links
+  /posts/ and /es/posts/ return 200 with 7 / 5 entries, the list links
 match the candidate content tree, and every historical post URL from
 the pinned base still resolves (200, no redirect) and renders the post
 carrying its expected title.
@@ -156,7 +156,7 @@ BIO_MARK = {
     "en": "central home of my research",
     "es": "hogar central de mi investigación",
 }
-POST_COUNT = {"en": 6, "es": 5}
+POST_COUNT = {"en": 7, "es": 5}
 
 
 def fail(msg):
